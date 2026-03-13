@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leonart Design & Construction</title>
+  <meta name="description" content="Leonart Design & Construction portfolio website." />
+  <style>
+    :root {
+      --navy:#123d6d;
+      --gold:#d3af63;
+      --gold-soft:#e7cc93;
+      --bg:#f5f2ec;
+      --card:#ffffff;
+      --text:#1d2530;
+      --muted:#5b6777;
+      --line:#d8d8d8;
+      --shadow:0 16px 40px rgba(10,25,47,.12);
+      --radius:22px;
+      --max:1180px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    .wrap { width:min(calc(100% - 32px), var(--max)); margin:0 auto; }
+    header {
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background:rgba(255,255,255,.88);
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .nav {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; min-height:78px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; }
+    .brand img { width:72px; height:auto; border-radius:14px; box-shadow:var(--shadow); }
+    .brand-text small { display:block; color:var(--muted); font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:.72rem; }
+    nav ul { display:flex; gap:18px; list-style:none; padding:0; margin:0; flex-wrap:wrap; }
+    nav a { color:var(--muted); font-weight:700; }
+    nav a:hover, .btn:hover { opacity:.85; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:13px 18px; border-radius:999px; font-weight:700;
+      background:var(--navy); color:#fff; box-shadow:var(--shadow);
+    }
+    .hero {
+      padding:72px 0 44px;
+    }
+    .hero-grid {
+      display:grid; grid-template-columns:1.15fr .85fr; gap:34px; align-items:center;
+    }
+    .eyebrow {
+      display:inline-block; padding:8px 14px; border-radius:999px;
+      background:#eef3f8; color:var(--navy); font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    }
+    h1 {
+      font-size:clamp(2.4rem, 4vw, 4.6rem); line-height:1.02; margin:18px 0 14px;
+      letter-spacing:-.03em;
+    }
+    .hero p {
+      color:var(--muted); font-size:1.08rem; line-height:1.7; max-width:62ch;
+    }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:24px; }
+    .ghost {
+      border:1px solid rgba(18,61,109,.2); background:#fff; color:var(--navy);
+    }
+    .hero-card {
+      background:linear-gradient(160deg, var(--navy), #0c2d52);
+      border-radius:30px; padding:24px; color:#fff; box-shadow:var(--shadow);
+    }
+    .hero-card img { border-radius:22px; background:#1b4d84; }
+    .stats {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px;
+    }
+    .stat {
+      background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:16px;
+    }
+    .stat strong { display:block; font-size:1.4rem; margin-bottom:4px; }
+    section { padding:30px 0 12px; }
+    .section-head {
+      display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:22px;
+    }
+    .section-head h2 { font-size:2rem; margin:0; }
+    .section-head p { color:var(--muted); max-width:58ch; margin:0; line-height:1.65; }
+    .about-grid {
+      display:grid; grid-template-columns:1.05fr .95fr; gap:22px;
+    }
+    .card {
+      background:var(--card); border:1px solid rgba(0,0,0,.05);
+      border-radius:var(--radius); padding:24px; box-shadow:var(--shadow);
+    }
+    .pill {
+      display:inline-block; margin-bottom:12px; background:#f7f1df; color:#7b5b19; padding:7px 12px; border-radius:999px; font-weight:700; font-size:.82rem;
+    }
+    .info-cards {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+    }
+    .info-cards .card p { color:var(--muted); line-height:1.7; margin:0; }
+    .projects-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+    }
+    .project {
+      overflow:hidden; padding:0; transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .project:hover { transform:translateY(-4px); }
+    .project-image {
+      aspect-ratio:4/4.6; overflow:hidden; background:#ddd;
+      border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .project-image img { width:100%; height:100%; object-fit:cover; }
+    .project-body { padding:18px; }
+    .meta { color:var(--navy); font-size:.9rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    .project h3 { margin:9px 0 8px; font-size:1.28rem; }
+    .project p { margin:0; color:var(--muted); line-height:1.65; }
+    .contact {
+      display:grid; grid-template-columns:1fr .85fr; gap:22px; margin-bottom:56px;
+    }
+    .contact-list { display:grid; gap:14px; margin-top:12px; }
+    .contact-item {
+      padding:16px 18px; border:1px solid rgba(0,0,0,.06); border-radius:18px; background:#fff;
+    }
+    .contact-item span { display:block; font-size:.82rem; text-transform:uppercase; color:var(--muted); font-weight:700; letter-spacing:.06em; margin-bottom:6px; }
+    footer {
+      background:var(--navy); color:#fff; padding:42px 0 54px; margin-top:30px;
+    }
+    .footer-grid { display:grid; grid-template-columns:1fr auto; gap:20px; align-items:end; }
+    .footer-grid p { color:rgba(255,255,255,.8); max-width:50ch; line-height:1.7; }
+    .footer-tagline { width:min(100%, 420px); }
+    .muted { color:var(--muted); }
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .contact, .info-cards, .projects-grid {
+        grid-template-columns:1fr 1fr;
+      }
+      .info-cards { grid-template-columns:1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav { padding:12px 0; align-items:flex-start; }
+      nav ul { gap:12px; }
+      .hero-grid, .about-grid, .contact, .projects-grid, .footer-grid {
+        grid-template-columns:1fr;
+      }
+      .stats { grid-template-columns:1fr; }
+      .hero { padding-top:38px; }
+      h1 { font-size:2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="Leonart logo">
+        <div class="brand-text">
+          Leonart Design & Construction
+          <small>Beyond Construction, Into Art</small>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">London Construction Portfolio</span>
+          <h1>Engineering expertise with an artistic spirit.</h1>
+          <p>Founded in London in 2019, Leonart Design and Construction is led by managers with over 25 years of engineering experience. With dozens of completed projects and many ongoing ones, the company continues to grow each day with increasing professionalism. Specializing in all types of commercial and residential projects, Leonart combines a strong team and extensive expertise with an artistic spirit in construction, creating buildings that are both functional and inspiring.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="assets/logo.png" alt="Leonart brand mark">
+          <div class="stats">
+            <div class="stat"><strong>2019</strong><span>Founded in London</span></div>
+            <div class="stat"><strong>25+</strong><span>Years of engineering experience in management</span></div>
+            <div class="stat"><strong>12</strong><span>Featured portfolio projects</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>About Leonart</h2>
+          </div>
+          <p>Commercial and residential construction, renovation, fit-out and reinforced concrete works delivered across London and surrounding regions.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <span class="pill">Company Profile</span>
+            <p class="muted" style="line-height:1.8; margin:0;">Founded in London in 2019, Leonart Design and Construction is led by managers with over 25 years of engineering experience. With dozens of completed projects and many ongoing ones, the company continues to grow each day with increasing professionalism. Specializing in all types of commercial and residential projects, Leonart combines a strong team and extensive expertise with an artistic spirit in construction, creating buildings that are both functional and inspiring.</p>
+          </div>
+          <div class="info-cards">
+            <div class="card">
+              <span class="pill">Vision</span>
+              <p>To become a trusted leader in the construction industry by delivering projects that seamlessly combine innovation, quality, and aesthetics, while setting new standards of excellence in every detail.</p>
+            </div>
+            <div class="card">
+              <span class="pill">Mission</span>
+              <p>To provide turnkey construction solutions that exceed client expectations by integrating engineering expertise, creative design, and professional project management. We are committed to building spaces that enhance life, community, and business.</p>
+            </div>
+            <div class="card">
+              <span class="pill">Sustainability</span>
+              <p>At Leonart, we believe construction should serve both people and the planet. We are dedicated to sustainable practices, using efficient methods and eco-friendly materials to minimize environmental impact. Our goal is to create long-lasting structures that respect nature and future generations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Selected Projects</h2>
+          </div>
+          <p>A curated portfolio covering residential renovations, restaurant refurbishments, supermarket fit-outs, station works and multi-unit developments.</p>
+        </div>
+        <div class="projects-grid">
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_03.png" alt="Capital / 10 Flats project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Edmonton, London · 2022</div>
+              <h3>Capital / 10 Flats</h3>
+              <p>Complete demolition of the 1st and 2nd floors and conversion into 10 studio flats.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_04.png" alt="Hatay Brasserie project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Kingston, London · 2024</div>
+              <h3>Hatay Brasserie</h3>
+              <p>Complete design and refurbishment of the restaurant.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_05.png" alt="Richmond House project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Richmond, London · 2024</div>
+              <h3>Richmond House</h3>
+              <p>Full renovation of a 4-bedroom house including a loft conversion.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_06.png" alt="Battersea Flat project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Battersea, London · 2022</div>
+              <h3>Battersea Flat</h3>
+              <p>Full renovation of a 1-bedroom flat.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_07.png" alt="CEO’s Kitchen project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Haverhill, Cambridge · 2023</div>
+              <h3>CEO’s Kitchen</h3>
+              <p>Full renovation of a restaurant.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_08.png" alt="LT Food UK Restaurant project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Harlow, Essex · 2024</div>
+              <h3>LT Food UK Restaurant</h3>
+              <p>Full renovation of a restaurant interior.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_09.png" alt="3 Bedroom House project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Edmonton, London · 2024</div>
+              <h3>3 Bedroom House</h3>
+              <p>Full renovation of a 3-bedroom house.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_10.png" alt="LT Food UK Concrete Works project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Harlow, Essex · 2024</div>
+              <h3>LT Food UK Concrete Works</h3>
+              <p>Reinforced concrete works for the rice packaging facility.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_11.png" alt="8 Flats project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Hoddesdon, Hertfordshire · 2024–25</div>
+              <h3>8 Flats</h3>
+              <p>New build development of 8 two-bedroom flats.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_12.png" alt="King’s Cross Station project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">King’s Cross, London · 2024</div>
+              <h3>King’s Cross Station</h3>
+              <p>Various construction works carried out inside the station.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_13.png" alt="Nisa Local project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Loughton, Essex · 2023</div>
+              <h3>Nisa Local</h3>
+              <p>Turnkey construction works for a supermarket.</p>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-image">
+              <img src="assets/page_14.png" alt="All Food Centre project image">
+            </div>
+            <div class="project-body">
+              <div class="meta">Leyton, London · 2023</div>
+              <h3>All Food Centre</h3>
+              <p>Turnkey construction works for a supermarket.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div class="card">
+          <span class="pill">Contact</span>
+          <h2 style="margin-top:0;">Let’s discuss your next project.</h2>
+          <p class="muted" style="line-height:1.8;">For residential, commercial or specialist construction enquiries, Leonart can be contacted through the details below. This page is ready to be connected to your GoDaddy domain and published through GitHub Pages or Cloudflare Pages.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span>Email</span>
+              <a href="mailto:info@leonartuk.com">info@leonartuk.com</a>
+            </div>
+            <div class="contact-item">
+              <span>Website</span>
+              <a href="https://www.leonartuk.com">www.leonartuk.com</a>
+            </div>
+            <div class="contact-item">
+              <span>Coverage</span>
+              London and surrounding areas
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="assets/tagline.png" alt="Leonart tagline">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h3 style="margin:0 0 10px;">Leonart Design & Construction</h3>
+        <p>Built from the uploaded Leonart portfolio. Update the contact details or add a quote form before publishing if needed.</p>
+      </div>
+      <img class="footer-tagline" src="assets/tagline.png" alt="Beyond Construction, Into Art">
+    </div>
+  </footer>
+</body>
+</html>
